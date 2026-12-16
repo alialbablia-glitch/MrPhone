@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مستر فون</title>
+<meta name="theme-color" content="#0B1220">
+<meta name="claude:search" content="تطبيق «مستر فون» لأرشفة صيانة الموبايلات: يلتقط صورة للجهاز ويحفظ اسم صاحبه ورقم هاتفه والسعر وموعد الاستلام. يعرض قائمة بحثية بالطلبات ويميّز المتأخرة والمسلّمة. شبيه ببطاقات ورشة الصيانة.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#F3F5FB;--card:#fff;--ink:#0B1220;--mute:#66728A;--line:#E3E8F2;--brand:#3358FF;--brand2:#2336C9;--mint:#00C896;--bad:#E5484D;--ok:#12A150;--sh:0 8px 24px rgba(20,35,90,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F1E;--card:#131C32;--ink:#EAF0FF;--mute:#8E9BB8;--line:#23304C;--brand:#5B7BFF;--brand2:#3A55F0;--mint:#2EE6B8;--bad:#FF7A7F;--ok:#4ADE80;--sh:none}}
+:root[data-theme="dark"]{--bg:#0A0F1E;--card:#131C32;--ink:#EAF0FF;--mute:#8E9BB8;--line:#23304C;--brand:#5B7BFF;--brand2:#3A55F0;--mint:#2EE6B8;--bad:#FF7A7F;--ok:#4ADE80;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+.hero{margin:0 -16px;padding:26px 22px 60px;background:linear-gradient(150deg,#2336C9 0%,#0B1220 100%);border-radius:0 0 30px 30px;display:flex;align-items:center;gap:14px;color:#fff}
+.logo{width:56px;height:56px;border-radius:17px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.hero h1{font-size:28px;font-weight:800;margin:0;line-height:1.2}
+.hero p{margin:2px 0 0;color:#B8C4FF;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-34px 0 16px}
+.stat{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--sh);border:1px solid var(--line);text-align:center}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.stat span{color:var(--mute);font-size:13px}
+.stat:nth-child(2) b{color:var(--bad)}.stat:nth-child(3) b{color:var(--ok)}.stat:nth-child(1) b{color:var(--brand)}
+.search{width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:16px;box-shadow:var(--sh)}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);margin-bottom:14px;display:flex;overflow:hidden}
+.ticket .stub{width:5px;background:var(--brand)}
+.ticket.late .stub{background:var(--bad)}.ticket.done .stub{background:var(--ok)}.ticket.done{opacity:.7}
+.ticket .body{flex:1;padding:14px;display:flex;gap:14px;min-width:0}
+.thumb{width:92px;height:116px;border-radius:16px;object-fit:cover;background:var(--line);flex:none}
+.info{flex:1;min-width:0}
+.name{font-weight:800;font-size:18px;margin:0;line-height:1.3}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px;background:var(--line);color:var(--mute);margin-inline-start:8px;vertical-align:middle}
+.badge:empty{display:none}
+.late .badge{background:rgba(229,72,77,.14);color:var(--bad)}.done .badge{background:rgba(18,161,80,.14);color:var(--ok)}
+.row{color:var(--mute);font-size:14px;margin:3px 0}
+.row a{color:var(--brand);font-weight:700;text-decoration:none}
+.price{display:inline-block;background:rgba(0,200,150,.15);color:var(--ok);font-weight:800;font-size:17px;border-radius:12px;padding:1px 12px;margin-top:4px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;padding:9px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500}
+.acts .danger{color:var(--bad)}
+.empty{text-align:center;color:var(--mute);padding:44px 16px;border:2px dashed var(--line);border-radius:22px}
+.dock{position:fixed;inset-inline:0;bottom:0;display:flex;gap:10px;padding:12px max(16px,calc((100% - 560px)/2 + 16px)) calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock button{flex:1;border:0;border-radius:18px;padding:15px 10px;font:inherit;font-weight:800;font-size:17px}
+.fab{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 20px rgba(51,88,255,.35)}
+.snap{background:var(--mint);color:#03261C;box-shadow:0 8px 20px rgba(0,200,150,.3)}
+dialog{border:0;border-radius:28px 28px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--bg);color:var(--ink);max-height:94vh}
+dialog::backdrop{background:rgba(5,10,30,.6)}
+form{padding:20px;display:grid;gap:12px}
+form h2{margin:0;font-size:22px;font-weight:800}
+label{font-weight:700;font-size:14px;display:grid;gap:5px;color:var(--mute)}
+input{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;width:100%}
+input:focus-visible,button:focus-visible,.search:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.shot{position:relative;border:2px dashed var(--line);border-radius:20px;min-height:150px;display:grid;place-items:center;background:var(--card);overflow:hidden}
+.shot img{width:100%;max-height:260px;object-fit:cover;display:block}
+.shot button{background:var(--mint);color:#03261C;border:0;border-radius:14px;padding:13px 20px;font:inherit;font-weight:800;font-size:16px}
+.shot img+button{position:absolute;bottom:10px;inset-inline-end:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{display:flex;gap:10px}
+.bar button{flex:1;padding:14px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:16px}
+.save{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}.cancel{background:var(--line);color:var(--ink)}
+.err{color:var(--bad);font-size:14px}
+.datebox{display:grid;gap:8px}.datebox .lbl{font-weight:700;font-size:14px;color:var(--mute)}
+.datebtn{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:16px;text-align:start}
+.datebtn.set{border-color:var(--brand);color:var(--brand)}
+.ghost{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero"><svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F6BFF"/><stop offset="1" stop-color="#2336C9"/></linearGradient></defs><rect width="108" height="108" rx="30" fill="url(#g)"/><path fill="#fff" d="M44,28h20a6,6 0 0 1 6,6v40a6,6 0 0 1-6,6H44a6,6 0 0 1-6-6V34a6,6 0 0 1 6-6z"/><path fill="#0F1B4D" d="M44,34h20a2,2 0 0 1 2,2v32a2,2 0 0 1-2,2H44a2,2 0 0 1-2-2V36a2,2 0 0 1 2-2z"/><path fill="#00E0A8" d="M56,40l-8,13h6l-2,11l9-14h-6z"/></svg><div><h1>مستر فون</h1><p>أرشيف الصيانة ومواعيد التسليم</p></div></header>
+  <div class="stats">
+    <div class="stat"><b id="sOpen">0</b><span>قيد الصيانة</span></div>
+    <div class="stat"><b id="sLate">0</b><span>متأخرة</span></div>
+    <div class="stat"><b id="sDone">0</b><span>مُسلّمة</span></div>
+  </div>
+  <input class="search" id="q" type="search" placeholder="ابحث بالاسم أو رقم الهاتف">
+  <div id="list"></div>
+</div>
+<div class="dock"><button class="snap" id="snap">📷 التقاط صورة</button><button class="fab" id="add">+ جهاز جديد</button></div>
+
+<dialog id="dlg">
+<form id="f" method="dialog" onsubmit="return false">
+  <h2>جهاز جديد</h2>
+  <div class="shot" id="shot">
+    <button type="button" id="cam">📷 التقط صورة للجهاز</button>
+  </div>
+  <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  <label>اسم صاحب الجهاز<input id="name" autocomplete="off"></label>
+  <label>رقم الهاتف<input id="phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label>
+  <label>السعر<input id="price" type="number" inputmode="decimal" min="0"></label>
+  <div class="datebox"><span class="lbl">موعد الاستلام</span>
+    <button type="button" class="datebtn" id="pickDate">📅 حدد موعد الاستلام</button>
+    <input id="due" type="date" class="ghost" tabindex="-1" aria-hidden="true">
+    <div class="chips"><button type="button" data-d="0">اليوم</button><button type="button" data-d="1">غداً</button><button type="button" data-d="3">بعد 3 أيام</button><button type="button" data-d="7">بعد أسبوع</button></div>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="bar"><button type="button" class="save" id="save">حفظ في الأرشيف</button><button type="button" class="cancel" id="close">إلغاء</button></div>
+</form>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+let items=[], photo='', db=null, pendingDel=null;
+const mem={};
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('repair-archive',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function dbAll(){return new Promise(res=>{if(!db)return res(Object.values(mem));try{const q=db.transaction('items').objectStore('items').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+function dbPut(o){mem[o.id]=o;if(!db)return;try{db.transaction('items','readwrite').objectStore('items').put(o)}catch(e){}}
+function dbDel(id){delete mem[id];if(!db)return;try{db.transaction('items','readwrite').objectStore('items').delete(id)}catch(e){}}
+const today=()=>new Date().toISOString().slice(0,10);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(d){if(!d)return'—';try{return new Date(d+'T00:00').toLocaleDateString('ar-IQ',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+function status(it){if(it.done)return['done','مُسلّم'];if(it.due&&it.due<today())return['late','متأخر'];if(it.due===today())return['','اليوم'];return['','']}
+function render(){
+  const t=$('q').value.trim().toLowerCase();
+  const rows=items.filter(i=>!t||i.name.toLowerCase().includes(t)||i.phone.includes(t))
+    .sort((a,b)=>(a.done-b.done)||((a.due||'9')>(b.due||'9')?1:-1));
+  $('sOpen').textContent=items.filter(i=>!i.done).length;
+  $('sLate').textContent=items.filter(i=>!i.done&&i.due&&i.due<today()).length;
+  $('sDone').textContent=items.filter(i=>i.done).length;
+  $('list').innerHTML=rows.length?rows.map(i=>{const[c,b]=status(i);return `<div class="ticket ${c}"><div class="stub"></div><div class="body">
+  ${i.photo?`<img class="thumb" src="${i.photo}" alt="صورة جهاز ${esc(i.name)}">`:'<div class="thumb"></div>'}
+  <div class="info"><p class="name">${esc(i.name)}<span class="badge">${b}</span></p>
+  <p class="row"><a href="tel:${esc(i.phone)}" dir="ltr">${esc(i.phone)}</a></p>
+  <p class="row">الاستلام: ${fmtDate(i.due)}</p>
+  <span class="price">${Number(i.price||0).toLocaleString('ar-IQ')}</span>
+  <div class="acts"><button data-a="done" data-id="${i.id}">${i.done?'إعادة فتح':'تم التسليم'}</button>
+  <button class="danger" data-a="del" data-id="${i.id}">${pendingDel===i.id?'تأكيد الحذف':'حذف'}</button></div></div></div></div>`}).join('')
+  :`<div class="empty">${items.length?'لا توجد نتائج مطابقة.':'الأرشيف فارغ. اضغط «جهاز جديد» لتسجيل أول جهاز.'}</div>`;
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,it=items.find(x=>x.id===id);if(!it)return;
+  if(b.dataset.a==='done'){it.done=!it.done;dbPut(it);pendingDel=null}
+  else if(pendingDel===id){items=items.filter(x=>x.id!==id);dbDel(id);pendingDel=null}
+  else{pendingDel=id;setTimeout(()=>{if(pendingDel===id){pendingDel=null;render()}},3000)}
+  render()});
+$('q').addEventListener('input',render);
+function resetForm(){photo='';['name','phone','price'].forEach(k=>$(k).value='');$('due').value='';$('err').textContent='';showShot();updDate()}
+function showShot(){$('shot').innerHTML=photo?`<img src="${photo}" alt="معاينة الصورة"><button type="button" id="cam">إعادة التقاط</button>`:'<button type="button" id="cam">📷 التقط صورة للجهاز</button>'}
+$('shot').addEventListener('click',e=>{if(e.target.closest('#cam'))$('file').click()});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const m=800,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.72);showShot();if(snapFirst){snapFirst=false;$('dlg').showModal()}};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+let snapFirst=false;
+function updDate(){const v=$('due').value,b=$('pickDate');b.textContent=v?'📅 '+fmtDate(v):'📅 حدد موعد الاستلام';b.classList.toggle('set',!!v)}
+function setDue(d){const x=new Date();x.setDate(x.getDate()+d);$('due').value=x.toLocaleDateString('sv-SE');updDate()}
+$('pickDate').onclick=()=>{const i=$('due');try{i.showPicker()}catch(e){i.focus();i.click()}};
+$('due').addEventListener('change',updDate);
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDue(+b.dataset.d)});
+$('add').onclick=()=>{snapFirst=false;resetForm();$('dlg').showModal()};
+$('snap').onclick=()=>{resetForm();snapFirst=true;$('file').click()};
+$('close').onclick=()=>$('dlg').close();
+$('save').onclick=()=>{
+  const name=$('name').value.trim(),phone=$('phone').value.trim();
+  if(!name||!phone){$('err').textContent='اكتب اسم صاحب الجهاز ورقم هاتفه.';return}
+  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,phone,price:$('price').value||0,due:$('due').value,photo,done:false};
+  items.push(it);dbPut(it);$('dlg').close();render()};
+(async()=>{db=await openDB();items=await dbAll();render()})();
+</script>
+</body>
+</html>
